@@ -23,8 +23,8 @@ class TodoProvider extends ChangeNotifier {
     }
   }
 
-  void getInitialTodos() async{
-    _mTodo = await dbHelper.fetchAllTodos();
+  void getInitialTodos({int filter = 2}) async{
+    _mTodo = await dbHelper.fetchAllTodos(filter: filter);
     notifyListeners();
   }
 

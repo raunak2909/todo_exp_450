@@ -50,9 +50,13 @@ class DBHelper {
     return rowsEffected > 0;
   }
 
-  Future<List<Map<String, dynamic>>> fetchAllTodos() async {
+  Future<List<Map<String, dynamic>>> fetchAllTodos({int filter = 2}) async {
     var db = await initDB();
-    return await db.query(tableName);
+    if(filter<2){
+      return await db.query(tableName, where: "$columnTodoIsCompleted = ?", whereArgs: ["$filter"]);
+    } else {
+      return await db.query(tableName);
+    }
   }
 
   Future<bool> updateIsCompleted({required int id, required bool value}) async {
